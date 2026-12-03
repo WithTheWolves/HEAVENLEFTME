@@ -9,6 +9,7 @@
         :root {
             --body-bg: #222222;
             --footer-bg: #222222;
+            --spacer-height: 48px;
             --footer-height: 100px;
             --footer-padding: clamp(20px, 4vw, 64px);
             --logo-width: 180px;
@@ -24,6 +25,11 @@
             background: var(--body-bg);
             color: #fff;
         }
+        .hero-spacer {
+            flex: 0 0 var(--spacer-height);
+            height: var(--spacer-height);
+            background: var(--body-bg);
+        }
         .hero {
             flex: 1 0 auto;
             display: grid;
@@ -34,8 +40,8 @@
             display: block;
             width: 100%;
             height: auto;
-            max-height: calc(100vh - var(--footer-height));
-            max-height: max(160px, calc(100svh - var(--footer-height)));
+            max-height: calc(100vh - var(--footer-height) - var(--spacer-height));
+            max-height: max(160px, calc(100svh - var(--footer-height) - var(--spacer-height)));
             object-fit: contain;
         }
         .site-footer {
@@ -47,6 +53,17 @@
             justify-content: space-between;
             gap: 20px;
             background: var(--footer-bg);
+        }
+        .footer-brand {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            min-width: 0;
+        }
+        .footer-copyright {
+            margin: 0;
+            color: #bdbdbd;
+            font: 400 12px/1.5 Arial, Helvetica, sans-serif;
         }
         .footer-logo {
             display: block;
@@ -75,9 +92,14 @@
         .social-links a:hover { opacity: .65; }
         .social-links a:focus-visible { outline: 2px solid #fff; outline-offset: 3px; border-radius: 4px; }
         .social-links svg { display: block; width: var(--icon-size); height: var(--icon-size); fill: currentColor; }
+        @media (max-width: 760px) {
+            .site-footer { flex-wrap: wrap; }
+            .footer-brand { flex-wrap: wrap; gap: 10px 16px; }
+        }
         @media (max-width: 480px) {
-            :root { --footer-height: 80px; --footer-padding: 16px; --logo-width: 120px; --icon-size: 23px; }
-            .site-footer { gap: 8px; padding-block: 12px; }
+            :root { --footer-height: 80px; --spacer-height: 24px; --footer-padding: 16px; --logo-width: 120px; --icon-size: 23px; }
+            .site-footer { gap: 12px; padding-block: 12px; }
+            .footer-copyright { font-size: 11px; }
             .social-links { gap: 0; }
             .footer-logo { min-width: 0; flex-shrink: 1; }
         }
@@ -85,29 +107,39 @@
     </style>
 </head>
 <body>
+    <div class="hero-spacer" aria-hidden="true"></div>
+
     <main class="hero">
         <img class="hero-image" src="assets/hero.svg" alt="HEAVEN LEFT ME – Infernal Odyssey">
     </main>
 
     <footer class="site-footer">
-        <img class="footer-logo" src="assets/logo.svg" alt="HEAVEN LEFT ME">
+        <div class="footer-brand">
+            <img class="footer-logo" src="assets/logo.svg" alt="HEAVEN LEFT ME">
+            <p class="footer-copyright">&copy; 2026 HEAVEN LEFT ME. All rights reserved.</p>
+        </div>
 
         <nav class="social-links" aria-label="Social Media">
-            <a href="https://www.instagram.com/heavenleftmeband/" target="_blank" rel="noopener noreferrer" aria-label="Instagram (New Tab)">
+            <a href="https://www.instagram.com/heavenleftmeband/" target="_blank" rel="noopener noreferrer" aria-label="Instagram (new Tab)">
                 <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
                     <rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/>
                     <circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/>
                     <circle cx="17.5" cy="6.5" r="1.2"/>
                 </svg>
             </a>
-            <a href="https://www.tiktok.com/@heaven.left.me" target="_blank" rel="noopener noreferrer" aria-label="TikTok (New Tab)">
+            <a href="https://www.tiktok.com/@heaven.left.me" target="_blank" rel="noopener noreferrer" aria-label="TikTok (new Tab)">
                 <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
                     <path d="M16.6 2c.2 1.7 1.1 3.2 2.5 4.1.9.6 1.9.9 2.9.9v3.7c-2 0-3.8-.6-5.3-1.7v6.8a6.7 6.7 0 1 1-6.7-6.7c.4 0 .8 0 1.2.1v3.8a3 3 0 1 0 1.7 2.7V2h3.7z"/>
                 </svg>
             </a>
-            <a href="https://www.youtube.com/@heavenleftmeband" target="_blank" rel="noopener noreferrer" aria-label="YouTube (New Tab)">
+            <a href="https://www.youtube.com/@heavenleftmeband" target="_blank" rel="noopener noreferrer" aria-label="YouTube (new Tab)">
                 <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
                     <path d="M21.6 7.1a2.9 2.9 0 0 0-2-2.1C17.8 4.5 12 4.5 12 4.5s-5.8 0-7.6.5a2.9 2.9 0 0 0-2 2.1A30 30 0 0 0 2 12a30 30 0 0 0 .4 4.9 2.9 2.9 0 0 0 2 2.1c1.8.5 7.6.5 7.6.5s5.8 0 7.6-.5a2.9 2.9 0 0 0 2-2.1A30 30 0 0 0 22 12a30 30 0 0 0-.4-4.9ZM10 15.3V8.7l5.7 3.3L10 15.3Z"/>
+                </svg>
+            </a>
+            <a href="https://x.com/HEAVENLMBAND" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter, new Tab)">
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                    <path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.64 7.584H.47l8.6-9.835L0 1.154h7.594l5.243 6.932 6.064-6.933ZM17.61 20.644h2.039L6.488 3.24H4.3l13.31 17.404Z"/>
                 </svg>
             </a>
         </nav>
